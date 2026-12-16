@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestor Financeiro Pessoal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Gestor Financeiro Pessoal</h1>
+    <label>
+      Mês:
+      <input type="month" id="filtro-mes">
+    </label>
+    <button type="button" id="limpar-filtro" class="secundario">Todos</button>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card receita">
+        <span>Receitas</span>
+        <strong id="total-receitas">R$ 0,00</strong>
+      </div>
+      <div class="card despesa">
+        <span>Despesas</span>
+        <strong id="total-despesas">R$ 0,00</strong>
+      </div>
+      <div class="card saldo">
+        <span>Saldo</span>
+        <strong id="saldo">R$ 0,00</strong>
+      </div>
+    </section>
+
+    <section class="painel">
+      <h2>Nova transação</h2>
+      <form id="form-transacao">
+        <input name="descricao" placeholder="Descrição" required>
+        <input name="valor" type="number" step="0.01" min="0.01" placeholder="Valor" required>
+        <select name="tipo">
+          <option value="despesa">Despesa</option>
+          <option value="receita">Receita</option>
+        </select>
+        <input name="categoria" placeholder="Categoria" list="categorias">
+        <datalist id="categorias">
+          <option value="Alimentação">
+          <option value="Moradia">
+          <option value="Transporte">
+          <option value="Saúde">
+          <option value="Lazer">
+          <option value="Educação">
+          <option value="Salário">
+          <option value="Outros">
+        </datalist>
+        <input name="data" type="date" required>
+        <button type="submit">Adicionar</button>
+      </form>
+      <p id="erro" class="erro" hidden></p>
+    </section>
+
+    <div class="colunas">
+      <section class="painel">
+        <h2>Transações</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="lista-transacoes"></tbody>
+        </table>
+        <p id="vazio" class="vazio">Nenhuma transação registrada.</p>
+      </section>
+
+      <section class="painel">
+        <h2>Despesas por categoria</h2>
+        <ul id="categorias-resumo" class="barras"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
